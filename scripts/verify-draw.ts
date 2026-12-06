@@ -49,6 +49,12 @@ function assertNormalize() {
   if (findParticipant("armelle", PARTICIPANTS) !== "Armelle") {
     throw new Error("findParticipant case failed");
   }
+  if (findParticipant("yvann", PARTICIPANTS) !== "Yvann") {
+    throw new Error("findParticipant Ruben/Yvann failed");
+  }
+  if (findParticipant("ruben", PARTICIPANTS) !== "Ruben") {
+    throw new Error("findParticipant Ruben failed");
+  }
   if (findParticipant("Inconnu", PARTICIPANTS) !== undefined) {
     throw new Error("findParticipant should miss unknown");
   }

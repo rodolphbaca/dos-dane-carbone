@@ -14,7 +14,7 @@ Une seule page publique : chaque participant entre son prénom et découvre **un
 
 ## Participants
 
-Armelle, Olivier, Ilan, Lenny, Rodolph, Jérémy, Laurine
+Armelle, Olivier, Ilan, Lenny, Rodolph, Jérémy, Laurine, Ruben, Yvann
 
 **Paires interdites :** Armelle ↔ Olivier, Jérémy ↔ Laurine
 

@@ -7,6 +7,8 @@ export const PARTICIPANTS = [
   "Rodolph",
   "Jérémy",
   "Laurine",
+  "Ruben",
+  "Yvann",
 ] as const;
 
 export type Participant = (typeof PARTICIPANTS)[number];

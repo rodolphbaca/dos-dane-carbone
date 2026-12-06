@@ -49,7 +49,7 @@ export function generateDraw(seed: string): DrawMap {
   const givers = [...PARTICIPANTS] as Participant[];
   const rng = createRng(hashSeed(seed));
 
-  // With n=7, valid constrained derangements exist; retry until one is found.
+  // With n≥7 and sparse forbidden pairs, valid derangements exist; retry until one is found.
   // Cap retries generously — failure would indicate a bug or impossible constraints.
   const maxAttempts = 10_000;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
