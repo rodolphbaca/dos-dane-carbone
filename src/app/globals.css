@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b1620;
+  --foreground: #eef3f6;
+  --muted: #9aafb8;
+  --muted-soft: #6d828c;
+  --accent: #c4a574;
+  --accent-ink: #1a140c;
+  --accent-glow: rgba(196, 165, 116, 0.28);
+  --surface: rgba(18, 34, 46, 0.72);
+  --surface-elevated: rgba(16, 32, 44, 0.55);
+  --border: rgba(196, 165, 116, 0.18);
+  --error: #e08a8a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(62, 92, 110, 0.45), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 80% 80%, rgba(28, 58, 48, 0.4), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 70%, rgba(42, 48, 72, 0.35), transparent 45%),
+    linear-gradient(165deg, #0b1620 0%, #12262f 42%, #0e1f1a 100%);
+}
+
+.snowflake {
+  position: absolute;
+  top: -8%;
+  border-radius: 9999px;
+  background: #e8f0f4;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(12px, 110vh, 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-rise-late {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.animate-reveal {
+  animation: reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-late,
+  .animate-reveal,
+  .animate-fade-in {
+    animation: none !important;
+  }
+}
