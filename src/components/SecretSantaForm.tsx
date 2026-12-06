@@ -86,7 +86,7 @@ export function SecretSantaForm() {
               }}
               disabled={isLoading}
               placeholder="Ex. Armelle"
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 font-sans text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted-soft)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-glow)] disabled:opacity-60"
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 font-sans text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted-soft)] focus:border-[var(--accent-soft)] focus:ring-2 focus:ring-[var(--accent-glow)] disabled:opacity-60"
             />
           </label>
 
@@ -105,7 +105,7 @@ export function SecretSantaForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="group relative overflow-hidden rounded-xl bg-[var(--accent)] px-6 py-3.5 font-sans text-base font-medium text-[var(--accent-ink)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-wait disabled:opacity-70"
+            className="group relative overflow-hidden rounded-xl bg-[var(--accent)] px-6 py-3.5 font-sans text-base font-medium text-[var(--accent-ink)] shadow-[0_10px_28px_rgba(196,92,82,0.28)] transition hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-soft)] disabled:cursor-wait disabled:opacity-70"
           >
             <span className="relative z-10">
               {isLoading ? "Tirage en cours…" : "Découvrir mon cadeau"}
@@ -114,14 +114,14 @@ export function SecretSantaForm() {
         </form>
       ) : (
         <div className="animate-reveal flex flex-col items-center gap-6 text-center">
-          <p className="font-sans text-sm tracking-[0.18em] uppercase text-[var(--muted)]">
+          <p className="font-sans text-sm tracking-[0.18em] uppercase text-[var(--gold)]">
             Tu offres un cadeau à
           </p>
           <p className="font-display text-5xl leading-none tracking-tight text-[var(--foreground)] sm:text-6xl">
             {status.recipient}
           </p>
           <div
-            className="h-px w-16 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
+            className="h-px w-16 bg-gradient-to-r from-transparent via-[var(--accent-soft)] to-transparent"
             aria-hidden="true"
           />
           <p className="max-w-xs font-sans text-sm leading-relaxed text-[var(--muted)]">
@@ -130,7 +130,7 @@ export function SecretSantaForm() {
           <button
             type="button"
             onClick={reset}
-            className="mt-2 font-sans text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent)] hover:underline"
+            className="mt-2 font-sans text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-soft)] hover:underline"
           >
             Ce n’est pas moi
           </button>

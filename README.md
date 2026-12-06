@@ -1,4 +1,4 @@
-# Secret Santa — Dos d’âne Carbone
+# Secret Santa — Noël 2026
 
 Application web Next.js (App Router) pour un Secret Santa familial.
 

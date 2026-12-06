@@ -17,9 +17,9 @@ const sans = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Secret Santa — Dos d’âne Carbone",
+  title: "Secret Santa — Noël 2026",
   description:
-    "Découvre à qui tu offres un cadeau pour le Secret Santa familial.",
+    "Découvre à qui tu offres un cadeau pour le Secret Santa de Noël 2026.",
   robots: {
     index: false,
     follow: false,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1620",
+  themeColor: "#120e12",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
