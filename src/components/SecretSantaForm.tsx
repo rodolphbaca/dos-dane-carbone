@@ -93,7 +93,7 @@ export function SecretSantaForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="group relative overflow-hidden rounded-xl bg-[var(--accent)] px-6 py-3.5 font-sans text-base font-medium text-[var(--accent-ink)] shadow-[0_10px_28px_rgba(196,92,82,0.28)] transition hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-soft)] disabled:cursor-wait disabled:opacity-70"
+            className="group relative overflow-hidden rounded-xl bg-[var(--accent)] px-6 py-3.5 font-sans text-base font-medium text-[var(--accent-ink)] shadow-[0_12px_32px_rgba(143,42,42,0.4)] transition hover:bg-[var(--accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)] disabled:cursor-wait disabled:opacity-70"
           >
             <span className="relative z-10">
               {isLoading ? "Tirage en cours…" : "Découvrir mon cadeau"}
@@ -123,7 +123,7 @@ export function SecretSantaForm() {
             aria-hidden="true"
           />
           <p className="max-w-xs font-sans text-sm leading-relaxed text-[var(--muted)]">
-            Garde ce secret jusqu’au jour J. Un seul regard, pour toi seul·e.
+            Garde ce secret jusqu’au jour J. Un seul regard, pour toi seul.
           </p>
           <button
             type="button"
