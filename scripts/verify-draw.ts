@@ -4,6 +4,10 @@
  */
 
 import { generateDraw, isValidAssignment } from "../src/lib/draw";
+import {
+  createDrawLockToken,
+  readDrawLockToken,
+} from "../src/lib/draw-lock";
 import { FORBIDDEN_PAIRS, PARTICIPANTS } from "../src/lib/participants";
 import { findParticipant, normalizeName } from "../src/lib/normalize";
 
@@ -60,6 +64,20 @@ function assertNormalize() {
   }
 }
 
+function assertDrawLock() {
+  const secret = "test-secret";
+  const token = createDrawLockToken("Jérémy", secret);
+  if (readDrawLockToken(token, secret) !== "Jérémy") {
+    throw new Error("draw-lock roundtrip failed");
+  }
+  if (readDrawLockToken(token, "other") !== null) {
+    throw new Error("draw-lock should reject wrong secret");
+  }
+  if (readDrawLockToken(`tampered.${token.split(".")[1]}`, secret) !== null) {
+    throw new Error("draw-lock should reject tampered name");
+  }
+}
+
 const seeds = [
   "alpha",
   "beta-gamma",
@@ -69,6 +87,7 @@ const seeds = [
 ];
 
 assertNormalize();
+assertDrawLock();
 
 for (const seed of seeds) {
   assertDeterministic(seed);
@@ -76,3 +95,4 @@ for (const seed of seeds) {
 }
 
 console.log(`OK — ${seeds.length} seeds validated (mappings not printed).`);
+console.log("OK — draw-lock cookie signing validated.");

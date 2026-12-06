@@ -28,6 +28,7 @@ export function SecretSantaForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: trimmed }),
+        credentials: "same-origin",
       });
 
       const data = (await response.json()) as {
@@ -132,6 +133,9 @@ export function SecretSantaForm() {
           >
             Ce n’est pas moi
           </button>
+          <p className="max-w-xs font-sans text-xs leading-relaxed text-[var(--muted-soft)]">
+            Sur cet appareil, un seul prénom peut découvrir son destinataire.
+          </p>
         </div>
       )}
     </div>
