@@ -16,10 +16,6 @@ export default function HomePage() {
             Dos d’âne
             <span className="block text-[var(--accent)]">Carbone</span>
           </h1>
-          <p className="max-w-sm font-sans text-base leading-relaxed text-[var(--muted)] sm:text-[1.05rem]">
-            Entre ton prénom pour découvrir à qui tu offres un cadeau cette
-            année.
-          </p>
         </header>
 
         <section

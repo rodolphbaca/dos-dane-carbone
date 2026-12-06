@@ -64,6 +64,11 @@ export function SecretSantaForm() {
     <div className="w-full max-w-md">
       {!isSuccess ? (
         <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
+          <p className="text-center font-sans text-[0.95rem] leading-relaxed text-[var(--muted)] sm:text-base">
+            Entre ton prénom pour découvrir à qui tu offres un cadeau cette
+            année.
+          </p>
+
           <label className="flex flex-col gap-2.5">
             <span className="font-sans text-sm tracking-wide text-[var(--muted)]">
               Ton prénom
@@ -85,14 +90,17 @@ export function SecretSantaForm() {
             />
           </label>
 
-          {status.kind === "error" && (
-            <p
-              role="alert"
-              className="animate-fade-in text-center font-sans text-sm text-[var(--error)]"
-            >
-              {status.message}
-            </p>
-          )}
+          <p
+            role="alert"
+            aria-live="polite"
+            className={`min-h-[1.25rem] text-center font-sans text-sm transition-opacity ${
+              status.kind === "error"
+                ? "animate-fade-in text-[var(--error)] opacity-100"
+                : "opacity-0"
+            }`}
+          >
+            {status.kind === "error" ? status.message : "\u00a0"}
+          </p>
 
           <button
             type="submit"
@@ -122,7 +130,7 @@ export function SecretSantaForm() {
           <button
             type="button"
             onClick={reset}
-            className="mt-2 font-sans text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--foreground)] hover:underline"
+            className="mt-2 font-sans text-sm text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent)] hover:underline"
           >
             Ce n’est pas moi
           </button>
