@@ -10,6 +10,7 @@ Une seule page publique : chaque participant entre son prénom et découvre **un
 - Tirage déterministe à partir de `SECRET_SEED` (derangement + paires interdites)
 - API `POST /api/draw` → `{ recipient }` uniquement
 - Aucun log du mapping complet
+- Un seul tirage réussi par appareil (cookie signé) : empêche de tester tous les prénoms sur le même téléphone
 - UI festive, responsive (mobile / WhatsApp)
 
 ## Participants
