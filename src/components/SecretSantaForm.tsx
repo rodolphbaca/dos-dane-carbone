@@ -90,18 +90,6 @@ export function SecretSantaForm() {
             />
           </label>
 
-          <p
-            role="alert"
-            aria-live="polite"
-            className={`min-h-[1.25rem] text-center font-sans text-sm transition-opacity ${
-              status.kind === "error"
-                ? "animate-fade-in text-[var(--error)] opacity-100"
-                : "opacity-0"
-            }`}
-          >
-            {status.kind === "error" ? status.message : "\u00a0"}
-          </p>
-
           <button
             type="submit"
             disabled={isLoading}
@@ -111,6 +99,16 @@ export function SecretSantaForm() {
               {isLoading ? "Tirage en cours…" : "Découvrir mon cadeau"}
             </span>
           </button>
+
+          {status.kind === "error" && (
+            <p
+              role="alert"
+              aria-live="polite"
+              className="animate-fade-in -mt-2 text-center font-sans text-sm text-[var(--error)]"
+            >
+              {status.message}
+            </p>
+          )}
         </form>
       ) : (
         <div className="animate-reveal flex flex-col items-center gap-6 text-center">
